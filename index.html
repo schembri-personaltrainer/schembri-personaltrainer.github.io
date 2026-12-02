@@ -1302,11 +1302,11 @@ boot().catch(e=>{$('root').innerHTML='<div class="app"><main class="body"><div c
 
 // intro FORGIA: colpi sincronizzati con il suono vero (forgia-intro.mp3)
 const INTRO_HTML=(document.getElementById('splash')||{}).outerHTML||'';
-let introAudio=null;
-const introSound=(offset=0)=>{try{if(!introAudio){introAudio=new Audio('forgia-intro.mp3');introAudio.preload='auto'}if(offset>10.5)return;introAudio.currentTime=offset;introAudio.volume=1;const p=introAudio.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+let introAudio=null,introOn=false;
+const introSound=(offset=0)=>{try{if(!introAudio){introAudio=new Audio('forgia-intro.mp3');introAudio.preload='auto'}if(offset>10.5)return;introAudio.currentTime=offset;introAudio.volume=1;introAudio.muted=false;const p=introAudio.play();if(p&&p.then)p.then(()=>{introOn=true}).catch(()=>{introOn=false})}catch(e){}};
 const introFade=()=>{const a=introAudio;if(!a||a.paused)return;let v=a.volume;const id=setInterval(()=>{v-=.08;if(v<=0){clearInterval(id);a.pause()}else a.volume=v},60)};
 window.startIntro=(withSound=true)=>{let sp=document.getElementById('splash');if(!sp&&INTRO_HTML){document.body.insertAdjacentHTML('afterbegin',INTRO_HTML);sp=document.getElementById('splash')}if(!sp)return;
- let done=false;const t0=performance.now();const hide=(skip)=>{if(done)return;done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),600);if(skip)introFade()};sp.addEventListener('click',()=>{if(withSound&&introAudio&&introAudio.paused&&(performance.now()-t0)<10000){introSound((performance.now()-t0)/1000);return}hide(true)});
+ let done=false;const t0=performance.now();const hide=(skip)=>{if(done)return;done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),600);if(skip)introFade()};sp.addEventListener('pointerdown',()=>{if(!introOn&&(performance.now()-t0)<10000)introSound((performance.now()-t0)/1000)});
  if(withSound){introSound(0);}
  const red=matchMedia('(prefers-reduced-motion: reduce)').matches,box=sp.querySelector('.s2'),st=sp.querySelector('.s2-stage'),db=sp.querySelector('.s2-db'),L=[...sp.querySelectorAll('.s2-word span')];
  const fin=()=>{L.forEach(l=>{l.classList.add('hit','cool')});sp.querySelector('.s2-line').classList.add('on');sp.querySelector('.s2-s').classList.add('on');setTimeout(()=>hide(false),2500)};
@@ -1326,7 +1326,7 @@ window.startIntro=(withSound=true)=>{let sp=document.getElementById('splash');if
  setTimeout(()=>hide(false),end+3000);
 };
 
-const introPrime=()=>{try{if(!introAudio){introAudio=new Audio('forgia-intro.mp3');introAudio.preload='auto'}introAudio.muted=true;const p=introAudio.play();if(p&&p.then)p.then(()=>{introAudio.pause();introAudio.muted=false}).catch(()=>{introAudio.muted=false})}catch(e){}};
+const introPrime=()=>{try{if(!introAudio){introAudio=new Audio('forgia-intro.mp3');introAudio.preload='auto'}introAudio.muted=true;const p=introAudio.play();if(p&&p.then)p.then(()=>{introAudio.pause();introAudio.muted=false;introOn=false}).catch(()=>{introAudio.muted=false})}catch(e){}};
 requestAnimationFrame(()=>startIntro(true));
 ;try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')}catch(e){}
 
