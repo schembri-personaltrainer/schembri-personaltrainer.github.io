@@ -349,28 +349,43 @@ details.acc .it{border-top:1px solid var(--line);padding:8px 0}
 .how img{width:100%;height:auto;display:block;border-radius:10px;background:#fff}
 .how ol{margin:10px 0 2px;padding-left:20px;font-size:14px;line-height:1.45}.how li{margin:4px 0}
 .timer{gap:8px}.timer button{padding:0 10px;min-width:44px}.timer .bar{flex:1;min-width:30px}
-/* intro */
-#splash{position:fixed;inset:0;z-index:9999;background:#0d1f22;display:grid;place-items:center;transition:opacity .5s ease,visibility .5s;color:#eef5f4}
+/* intro forgia: incudine + manubrio */
+#splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 80% at 50% 60%,#16302f 0%,#0d1f22 60%);display:grid;place-items:center;transition:opacity .5s ease,visibility .5s;color:#eef5f4;overflow:hidden}
 #splash.out{opacity:0;visibility:hidden}
-.sp-in{text-align:center}
-.sp-bar{width:230px;height:auto;display:block;margin:0 auto 18px}
-.sp-rod{fill:#5b6f72;transform-origin:center;transform:scaleX(0);animation:spRod .5s .1s cubic-bezier(.2,.8,.2,1) forwards}
-.sp-pl{fill:#19d3b5;opacity:0}
-.sp-pl.l{animation:spL .45s .5s cubic-bezier(.2,1.4,.4,1) forwards}
-.sp-pl.r{animation:spR .45s .6s cubic-bezier(.2,1.4,.4,1) forwards}
-.sp-t{font-family:Archivo,Inter,sans-serif;font-weight:900;font-stretch:75%;font-size:58px;letter-spacing:.08em;line-height:1;opacity:0;transform:translateY(18px);animation:spUp .5s 1s ease forwards}
-.sp-line{width:0;height:4px;background:#19d3b5;margin:12px auto;border-radius:2px;animation:spLine .5s 1.3s ease forwards}
-.sp-s{font:600 15px/1.4 Inter,sans-serif;color:#93a5a7;opacity:0;animation:spUp .5s 1.5s ease forwards}
-@keyframes spRod{to{transform:scaleX(1)}}
-@keyframes spL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
-@keyframes spR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
-@keyframes spUp{to{opacity:1;transform:none}}
-@keyframes spLine{to{width:90px}}
-@media (prefers-reduced-motion:reduce){.sp-rod,.sp-pl,.sp-t,.sp-line,.sp-s{animation-duration:.01s!important;animation-delay:0s!important}}
+.s2{text-align:center;width:320px}
+.s2-stage{position:relative;height:250px}
+.s2.shake{animation:s2sh .18s linear}
+@keyframes s2sh{0%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,1px)}100%{transform:translate(0,0)}}
+.s2-anvil{position:absolute;left:0;right:0;margin:0 auto;bottom:0;width:300px;height:auto}
+.s2-word{position:absolute;left:0;right:0;bottom:118px;display:flex;justify-content:center;gap:2px;font-family:Archivo,Inter,sans-serif;font-weight:900;font-stretch:75%;font-size:62px;line-height:1;letter-spacing:.04em}
+.s2-word span{display:inline-block;opacity:0;transform:scale(1.6,.4);color:#ff8a1f;transition:color 1s ease,text-shadow 1s ease}
+.s2-word span.hit{opacity:1;transform:none;color:#ffd27a;text-shadow:0 0 18px #ff7a00,0 0 40px #ff4d00;transition:transform .12s cubic-bezier(.2,1.6,.4,1),opacity .05s,color 1.2s ease,text-shadow 1.2s ease}
+.s2-word span.hot{color:#ff8a1f;text-shadow:0 0 10px #ff5a00}
+.s2-word span.cool{color:#19d3b5;text-shadow:0 0 0 transparent}
+.s2-db{position:absolute;width:110px;height:auto;left:0;top:0;transform-origin:50% 50%;opacity:0;filter:drop-shadow(0 8px 10px #0008)}
+.s2-sp{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff1a8;box-shadow:0 0 6px 2px #ff9a2a,0 0 14px #ff5a00;pointer-events:none}
+.s2-flash{position:absolute;width:120px;height:60px;border-radius:50%;background:radial-gradient(#ffd27a,#ff7a0055 50%,transparent 70%);pointer-events:none;mix-blend-mode:screen}
+.s2-top{height:150px;margin-bottom:22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px}
+.s2-logo{width:58px;height:58px;opacity:0;transform:scale(.7) rotate(-30deg);transition:opacity .6s,transform .7s cubic-bezier(.2,1.4,.4,1)}
+.s2-logo.on{opacity:1;transform:none}
+.s2-star{transform-origin:75px 21px;animation:s2tw 1.6s ease-in-out infinite}
+@keyframes s2tw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.6}}
+.s2-brand{font:800 11px/1 Inter,sans-serif;letter-spacing:.32em;color:#93a5a7;opacity:0;transform:translateY(-8px);transition:opacity .6s,transform .6s}
+.s2-brand.on{opacity:1;transform:none}
+.s2-words{position:relative;height:34px;width:100%}
+.s2-words b{position:absolute;left:0;right:0;text-align:center;font:900 30px/34px Archivo,Inter,sans-serif;font-stretch:75%;letter-spacing:.18em;color:transparent;-webkit-text-stroke:1.2px #19d3b5;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .25s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.s2-words b.on{opacity:1;transform:none}
+.s2-words b.off{opacity:0;transform:translateY(-14px);transition:opacity .3s,transform .3s}
+.s2-line{width:0;height:4px;background:#19d3b5;margin:14px auto 12px;border-radius:2px;transition:width .5s ease}
+.s2-line.on{width:90px}
+.s2-s{font:600 15px/1.4 Inter,sans-serif;color:#93a5a7;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.s2-s.on{opacity:1;transform:none}
+
+.logo{background:none!important;width:72px!important;height:72px!important}.logo svg{width:72px!important;height:72px!important}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-bar" viewBox="0 0 220 70"><rect class="sp-rod" x="10" y="31" width="200" height="8" rx="4"/><g class="sp-pl l"><rect x="30" y="8" width="16" height="54" rx="4"/><rect x="50" y="16" width="10" height="38" rx="3"/></g><g class="sp-pl r"><rect x="174" y="8" width="16" height="54" rx="4"/><rect x="160" y="16" width="10" height="38" rx="3"/></g></svg><div class="sp-t">FORGIA</div><div class="sp-line"></div><div class="sp-s">Il corpo si forgia,<br>non si compra.</div></div></div>
+<div id="splash" aria-hidden="true"><div class="s2"><div class="s2-top"><svg class="s2-logo" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5" fill="#12272a" stroke="#19d3b5" stroke-width="4" stroke-linejoin="round"/><path d="M31 25 H72 L67 36.5 H44 V77 L31 70.5 Z" fill="#eef5f4"/><rect x="44" y="47" width="31" height="6" rx="2" fill="#eef5f4"/><rect x="58" y="39" width="7" height="22" rx="2" fill="#19d3b5"/><rect x="66.5" y="42.5" width="5" height="15" rx="1.6" fill="#19d3b5"/><path class="s2-star" d="M75 15 l1.7 4.3 4.3 1.7 -4.3 1.7 -1.7 4.3 -1.7 -4.3 -4.3 -1.7 4.3 -1.7z" fill="#ff9a2a"/></svg><div class="s2-brand">SCHEMBRI · PERSONAL TRAINER</div><div class="s2-words"><b>DISCIPLINA</b><b>FATICA</b><b>SUDORE</b><b>COSTANZA</b><b>RISULTATI</b></div></div><div class="s2-stage"><svg class="s2-db" viewBox="0 0 150 60"><rect x="18" y="24" width="114" height="12" rx="6" fill="#8fa3a6"/><rect x="4" y="6" width="22" height="48" rx="6" fill="#19d3b5"/><rect x="26" y="12" width="12" height="36" rx="4" fill="#12a891"/><rect x="124" y="6" width="22" height="48" rx="6" fill="#19d3b5"/><rect x="112" y="12" width="12" height="36" rx="4" fill="#12a891"/></svg><div class="s2-word"><span>F</span><span>O</span><span>R</span><span>G</span><span>I</span><span>A</span></div><svg class="s2-anvil" viewBox="0 0 300 120"><path d="M30 8h200c34 0 56 8 64 22-28-6-48-4-64 4v4c-18 4-38 10-44 26v14h30v18H84V78h30V64c-6-16-26-22-44-26H44C34 32 30 22 30 8z" fill="#3a4c50"/><path d="M30 8h200c34 0 56 8 64 22-28-6-48-4-64 4H44C34 30 30 22 30 8z" fill="#55696d"/></svg></div><div class="s2-line"></div><div class="s2-s">Il corpo si forgia,<br>non si compra.</div></div></div>
 <div id="root"><div class="app"><main class="body"><div class="auth"><p class="mut">Caricamento…</p></div></main></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
@@ -626,7 +641,7 @@ const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?nul
 let toastT;const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)};
 const IC={home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="currentColor"/>',work:'<path d="M2 10h3v4H2zm17 0h3v4h-3zM5 7h3v10H5zm11 0h3v10h-3zM8 11h8v2H8z" fill="currentColor"/>',food:'<path d="M7 3v8a2 2 0 0 0 2 2v8h2v-8a2 2 0 0 0 2-2V3h-1.5v6h-1V3h-1v6h-1V3zm9 0c-1.7 0-3 2.5-3 6v4h2v8h2V3z" fill="currentColor"/>',check:'<path d="M9 4 7.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.5L15 4zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z" fill="currentColor"/>',me:'<path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z" fill="currentColor"/>'};
 const svg=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
-const LOGO='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10h24v6H15v4h13v6H15v8H8z" fill="#19d3b5"/><circle cx="31" cy="30" r="4" fill="#eef5f4"/></svg>';
+const LOGO='<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5" fill="#12272a" stroke="#19d3b5" stroke-width="4" stroke-linejoin="round"/><path d="M31 25 H72 L67 36.5 H44 V77 L31 70.5 Z" fill="#eef5f4"/><rect x="44" y="47" width="31" height="6" rx="2" fill="#eef5f4"/><rect x="58" y="39" width="7" height="22" rx="2" fill="#19d3b5"/><rect x="66.5" y="42.5" width="5" height="15" rx="1.6" fill="#19d3b5"/><path d="M75 15 l1.7 4.3 4.3 1.7 -4.3 1.7 -1.7 4.3 -1.7 -4.3 -4.3 -1.7 4.3 -1.7z" fill="#ff9a2a"/></svg>';
 const MOT=["Il ferro non mente","Un'altra ripetizione. Sempre","Oggi si cresce","Niente scuse, solo serie","Il corpo si forgia, non si compra","Chi molla non solleva","Mangia, allena, dormi, ripeti","Pesante è solo l'inizio"];
 const motd=(k=0)=>MOT[(new Date().getDate()+k)%MOT.length];
 const DB='<svg class="db" viewBox="0 0 100 100" aria-hidden="true" id="dbl"><g transform="rotate(-30 50 50)"><rect x="18" y="47" width="64" height="6" rx="2" fill="#93a5a7"/><rect x="8" y="30" width="12" height="40" rx="3" fill="#0d1f22"/><rect x="20" y="36" width="8" height="28" rx="2" fill="#19d3b5"/><rect x="80" y="30" width="12" height="40" rx="3" fill="#0d1f22"/><rect x="72" y="36" width="8" height="28" rx="2" fill="#19d3b5"/></g></svg>';
@@ -1222,9 +1237,10 @@ document.addEventListener('click',async ev=>{
 });
 document.addEventListener('submit',async ev=>{
  ev.preventDefault();const f=ev.target,v=id=>$(id).value.trim();
- if(f.id=='fLogin'){const em=v('lE').toLowerCase(),pw=$('lP').value;S.busy=true;S.err='';render();
+ if(f.id=='fLogin'){const em=v('lE').toLowerCase(),pw=$('lP').value;introPrime();S.busy=true;S.err='';render();
   const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});S.busy=false;
   if(error){S.err=ITERR(error.message);render();return}
+  setTimeout(()=>startIntro(true),50);
   U=data.user;S.tab='home';await loadMe();return}
  if(f.id=='fReg'){
   const code=v('rC').toUpperCase(),wv=num(v('rW')),R={email:v('rE').toLowerCase(),pw:$('rP').value,nome:v('rN'),altezza:v('rH'),obiettivo:v('rG'),giorni:v('rD'),attrezzatura:v('rQ')};
@@ -1283,7 +1299,35 @@ document.addEventListener('input',ev=>{
 boot().catch(e=>{$('root').innerHTML='<div class="app"><main class="body"><div class="auth"><h2 class="disp hd">Qualcosa non va</h2><p class="mut">'+esc(ITERR(e&&e.message))+'</p></div></main></div>'});
 }
 
-;(()=>{const sp=document.getElementById('splash');if(!sp)return;const hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.addEventListener('click',hide);setTimeout(hide,2600)})();
+
+// intro FORGIA: colpi sincronizzati con il suono vero (forgia-intro.mp3)
+const INTRO_HTML=(document.getElementById('splash')||{}).outerHTML||'';
+let introAudio=null;
+const introSound=(offset=0)=>{try{if(!introAudio){introAudio=new Audio('forgia-intro.mp3');introAudio.preload='auto'}if(offset>10.5)return;introAudio.currentTime=offset;introAudio.volume=1;const p=introAudio.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+const introFade=()=>{const a=introAudio;if(!a||a.paused)return;let v=a.volume;const id=setInterval(()=>{v-=.08;if(v<=0){clearInterval(id);a.pause()}else a.volume=v},60)};
+window.startIntro=(withSound=true)=>{let sp=document.getElementById('splash');if(!sp&&INTRO_HTML){document.body.insertAdjacentHTML('afterbegin',INTRO_HTML);sp=document.getElementById('splash')}if(!sp)return;
+ let done=false;const t0=performance.now();const hide=(skip)=>{if(done)return;done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),600);if(skip)introFade()};sp.addEventListener('click',()=>{if(withSound&&introAudio&&introAudio.paused&&(performance.now()-t0)<10000){introSound((performance.now()-t0)/1000);return}hide(true)});
+ if(withSound){introSound(0);}
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches,box=sp.querySelector('.s2'),st=sp.querySelector('.s2-stage'),db=sp.querySelector('.s2-db'),L=[...sp.querySelectorAll('.s2-word span')];
+ const fin=()=>{L.forEach(l=>{l.classList.add('hit','cool')});sp.querySelector('.s2-line').classList.add('on');sp.querySelector('.s2-s').classList.add('on');setTimeout(()=>hide(false),2500)};
+ if(red||!db.animate){fin();return}
+ const sb=st.getBoundingClientRect(),pos=L.map(l=>{const r=l.getBoundingClientRect();return{x:r.left-sb.left+r.width/2,y:r.top-sb.top}});
+ const HITS=[200,1420,2570,3770,4980],GROUPS=[[0],[1],[2],[3],[4,5]];
+ const W=110,H=44,up=p=>`translate(${p.x-W/2+36}px,${p.y-120}px) rotate(-38deg)`,dn=p=>`translate(${p.x-W/2+8}px,${p.y-H+6}px) rotate(0deg)`;
+ const gp=g=>{const a=pos[g[0]],b=pos[g[g.length-1]];return{x:(a.x+b.x)/2,y:a.y}};
+ const sparks=(p,n)=>{const fl=document.createElement('i');fl.className='s2-flash';fl.style.left=(p.x-60)+'px';fl.style.top=(p.y-5)+'px';st.appendChild(fl);fl.animate([{opacity:1,transform:'scale(.6)'},{opacity:0,transform:'scale(1.5)'}],{duration:300}).onfinish=()=>fl.remove();
+  for(let k=0;k<n;k++){const s=document.createElement('i');s.className='s2-sp';const sz=2+Math.random()*4;s.style.width=sz+'px';s.style.height=sz+'px';s.style.left=p.x+'px';s.style.top=(p.y+20)+'px';st.appendChild(s);const a=Math.PI*(1.05+Math.random()*.9),d=40+Math.random()*120;s.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px)`,opacity:0}],{duration:450+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>s.remove()}};
+ setTimeout(()=>{const b=sp.querySelector('.s2-brand');if(b)b.classList.add('on');const lg=sp.querySelector('.s2-logo');if(lg)lg.classList.add('on')},100);const P0=gp(GROUPS[0]);db.style.opacity=1;db.style.transform=up(P0);
+ GROUPS.forEach((g,i)=>{const p=gp(g),hitAt=HITS[i],downMs=140;setTimeout(()=>{if(done)return;db.animate([{transform:up(p)},{transform:dn(p)}],{duration:downMs,easing:'cubic-bezier(.6,0,1,.6)',fill:'forwards'}).onfinish=()=>{g.forEach(j=>{L[j].classList.add('hit');setTimeout(()=>L[j].classList.add('hot'),90)});sparks(p,i==GROUPS.length-1?40:22);{const ws=sp.querySelectorAll('.s2-words b');ws.forEach((w,k)=>{if(k<i)w.classList.replace('on','off')||w.classList.add('off')});if(ws[i])ws[i].classList.add('on')}box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(i==GROUPS.length-1?60:25)}catch(e){}
+   const nx=GROUPS[i+1]?gp(GROUPS[i+1]):{x:p.x+70,y:p.y-80};db.animate([{transform:dn(p)},{transform:up(nx)}],{duration:300,delay:60,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'})}},Math.max(0,hitAt-downMs))});
+ const end=HITS[HITS.length-1];
+ setTimeout(()=>{if(done)return;db.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'});L.forEach((l,i)=>setTimeout(()=>{l.classList.remove('hot');l.classList.add('cool')},300+i*90))},end+500);
+ setTimeout(()=>{if(done)return;sp.querySelector('.s2-line').classList.add('on');sp.querySelector('.s2-s').classList.add('on')},end+1100);
+ setTimeout(()=>hide(false),end+3000);
+};
+
+const introPrime=()=>{try{if(!introAudio){introAudio=new Audio('forgia-intro.mp3');introAudio.preload='auto'}introAudio.muted=true;const p=introAudio.play();if(p&&p.then)p.then(()=>{introAudio.pause();introAudio.muted=false}).catch(()=>{introAudio.muted=false})}catch(e){}};
+requestAnimationFrame(()=>startIntro(true));
 ;try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')}catch(e){}
 
 </script>
