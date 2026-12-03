@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.schembri_personaltrainer.twa",
+    "sha256_cert_fingerprints": ["56:64:62:41:92:2C:4C:12:EB:9B:D7:3A:E9:97:9B:A0:A6:12:7C:9C:9A:E4:17:FB:F9:3B:B7:46:52:11:93:33"]
+  }
+}]
